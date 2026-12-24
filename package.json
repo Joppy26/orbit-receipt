@@ -1,0 +1,1 @@
+{"dependencies":{"@stellar/stellar-sdk":"^12.3.0"},"description":"Creator tip and invoice requests on Stellar testnet with Horizon-verified receipts.","engines":{"node":">=20"},"name":"orbit-receipt","private":true,"scripts":{"setup":"node scripts/setup-demo.mjs","start":"node src/server.js","test":"node test/smoke.mjs"},"type":"module","version":"1.0.0"}

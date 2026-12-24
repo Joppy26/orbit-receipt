@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitReceipt - Stellar tip requests with verifiable receipts</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="badge">Stellar TESTNET - no real funds</p>
+  <h1>OrbitReceipt</h1>
+  <p class="lede">A creator makes a tip or invoice request. The payer sends XLM with the request ID as the memo. OrbitReceipt checks Horizon and renders a receipt anyone can re-verify from the transaction hash alone.</p>
+
+  <section class="card">
+    <h2>1. Create a payment request</h2>
+    <label>Recipient public key
+      <input id="destination" placeholder="G..." autocomplete="off">
+    </label>
+    <label>Amount (XLM)
+      <input id="amount" type="number" min="0.0000001" step="any" value="2.5">
+    </label>
+    <label>Note (optional)
+      <input id="note" placeholder="Thanks for the stream overlay!" maxlength="120">
+    </label>
+    <button id="create">Create request</button>
+    <p id="createError" class="error"></p>
+    <div id="requestBox" hidden>
+      <h3>Request <span id="reqId" class="mono"></span></h3>
+      <p>Pay <strong id="reqAmount"></strong> to <span id="reqDest" class="mono small"></span><br>
+      Memo (required): <strong id="reqMemo" class="mono"></strong></p>
+      <p>Wallet link (SEP-0007):<br><a id="reqUri" class="mono small break" href="#"></a></p>
+      <button id="payDemo">2. Pay now with demo payer (testnet)</button>
+      <p class="hint" id="payHint"></p>
+    </div>
+  </section>
+
+  <section class="card" id="receiptCard" hidden>
+    <h2>3. Verifiable receipt</h2>
+    <div id="receiptBody"></div>
+  </section>
+
+  <section class="card">
+    <h2>Verify any testnet payment</h2>
+    <label>Transaction hash
+      <input id="verifyHash" placeholder="64 hex characters" autocomplete="off">
+    </label>
+    <label>Expected memo (optional)
+      <input id="verifyMemo" placeholder="tip-xxxxxxxx" autocomplete="off">
+    </label>
+    <button id="verify">Verify on Horizon</button>
+    <div id="verifyBody"></div>
+  </section>
+
+  <footer>
+    <p>Testnet only. Demo keys are throwaway Friendbot accounts. A receipt is verified against Horizon at view time, not stored trust.</p>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
